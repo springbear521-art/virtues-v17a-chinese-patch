@@ -17,6 +17,12 @@
 
 以上数字按可提取文本统计。部分剧情图片里的文字和个别动态提示仍随游戏逐场检查，后续分支的显示和译文质量也在逐步复核。
 
+## 更新旧补丁
+
+本版的脚本文件名统一为 `virtues_v17a_*_schinese.rpy`，例如 `virtues_v17a_day02_schinese.rpy`。
+
+已经装过旧版的玩家，请先退出游戏，把旧的 `game/tl/schinese` 整个移到 `game` 目录外备份，然后再安装新版。旧文件和它们自动生成的 `.rpyc` 同时移出后，游戏才会只加载新版文件。
+
 ## Windows 安装
 
 1. 退出游戏，解压补丁 ZIP。
@@ -36,7 +42,7 @@ adb devices
 adb shell am force-stop com.nomeme.virtues
 adb shell mkdir -p /sdcard/Android/data/com.nomeme.virtues/files/game/tl
 adb push game/tl/schinese /sdcard/Android/data/com.nomeme.virtues/files/game/tl/
-adb shell ls /sdcard/Android/data/com.nomeme.virtues/files/game/tl/schinese/zz_virtues_default_schinese.rpy
+adb shell ls /sdcard/Android/data/com.nomeme.virtues/files/game/tl/schinese/virtues_v17a_language_default_schinese.rpy
 ~~~
 
 最后一条命令用于确认补丁放对了位置。重新打开游戏后，先看主菜单是否显示「新游戏」，再新建游戏并跳过序章，检查地图和角色资料是否显示中文。
@@ -48,14 +54,14 @@ adb shell ls /sdcard/Android/data/com.nomeme.virtues/files/game/tl/schinese/zz_v
 
 ## 下载校验与脚本检查
 
-本节针对仓库发布的 `Virtues-v17a-zh-CN-patch.zip`。在下载文件所在目录打开 PowerShell，计算文件的 SHA-256 并与下方公布的值比对。也可以从 [固定提交下载同一份 ZIP](https://github.com/springbear521-art/virtues-v17a-chinese-patch/blob/008bb36df2864399a9468dc2a66dca7790e1ee4e/Virtues-v17a-zh-CN-patch.zip?raw=true)。
+本节针对仓库发布的 `Virtues-v17a-zh-CN-patch.zip`。在下载文件所在目录打开 PowerShell，计算文件的 SHA-256 并与下方公布的值比对。也可以从 [固定版本下载同一份 ZIP](https://github.com/springbear521-art/virtues-v17a-chinese-patch/blob/v17a-zh-cn-r2/Virtues-v17a-zh-CN-patch.zip?raw=true)。
 
 ~~~powershell
 (Get-FileHash -LiteralPath .\Virtues-v17a-zh-CN-patch.zip -Algorithm SHA256).Hash
 ~~~
 
 ~~~text
-88cf2ab6ddb97647f13a537349cb59683a422fb0b634cfb98e4751ef4a429837
+9e970923229e78ee8dce5ee66f606290c4f740ae03595aa912a050f7e9f94a8f
 ~~~
 
 校验值一致表示文件与这里记录的发布件一致。要检查运行行为，可以先解压并用文本编辑器查看 `game/tl/schinese/`。本包包含 565 个可读的 `.rpy` 源文件、1 个字体文件和 1 份字体授权文本。
@@ -66,7 +72,7 @@ Ren’Py 会在启动时执行以下三份脚本中的 Python 初始化代码。
 | --- | --- |
 | `virtues_v17a_game_ui_schinese.rpy` | 将原版界面的可见文字接到中文译文 |
 | `virtues_v17a_names_schinese.rpy` | 显示中文角色名和称呼 |
-| `zz_virtues_default_schinese.rpy` | 启动时选择简体中文 |
+| `virtues_v17a_language_default_schinese.rpy` | 启动时选择简体中文 |
 
 发布者已静态检查 ZIP 路径、文件类型和上述初始化代码。下载者可检查源码，并在原版游戏的独立副本里试运行。
 
