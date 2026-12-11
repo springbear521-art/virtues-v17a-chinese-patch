@@ -25,15 +25,32 @@
 
 ## Android 安装
 
-1. 安装 v17a 原版 APK，打开一次后退出。
-2. 在电脑上准备好 `adb`。手机开启 USB 调试，连接电脑并同意调试授权。[下载 Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
-3. 解压补丁，在能看到 `game` 文件夹的目录打开终端，运行下方命令。复制完成后重新打开游戏。
+先在手机上安装 **Virtues v17a 原版 APK**，打开游戏一次后退出。原版可从作者的 v17 下载帖查找，帖子需要 Patreon 会员查看。下载时请确认是 **v17a 安卓版**。[NoMeme3D 的 v17 下载帖](https://www.patreon.com/NoMeme/posts/virtues-v17-78852842)
 
-~~~sh
-adb push game /sdcard/Android/data/com.nomeme.virtues/files/
+在电脑上下载并解压汉化补丁 ZIP。解压后应能看到一个 `game` 文件夹。[下载汉化补丁 ZIP](./Virtues-v17a-zh-CN-patch.zip?raw=true)
+
+### 方法一  USB 文件传输
+
+1. 用数据线连接手机和电脑，解锁手机，在 USB 通知中选择「文件传输」。
+2. 在电脑的文件资源管理器打开「此电脑 → 手机 → 内部共享存储」，找到 `Android/data/com.nomeme.virtues/files/`。
+3. 把补丁解压出来的整个 `game` 文件夹复制到 `files` 里面。复制后的路径应是 `Android/data/com.nomeme.virtues/files/game/tl/schinese/`。
+4. 重新打开游戏，主菜单出现「新游戏」等中文文字就表示补丁已加载。
+
+这个目录能直接打开并写入时，复制文件夹就能完成安装。如果目录看不到，或复制时提示无法访问，使用下面的 ADB 方法。
+
+### 方法二  ADB 复制（以 Windows 为例）
+
+Platform-Tools 是给**电脑**下载的工具包。其中的 `adb.exe` 负责把电脑上的补丁文件复制到手机。已有可用的 `adb` 时，可以跳过第 1 步，后续命令用 `adb` 运行。
+
+1. 在电脑打开 Google 官方下载页，在 **Downloads** 中选 **Download SDK Platform-Tools for Windows**。下载 ZIP 并解压，把里面的 `platform-tools` 文件夹放到补丁的 `game` 文件夹旁边。此时在同一层应能看到 `game` 和 `platform-tools`，后者里面有 `adb.exe`。[下载 Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+2. 在手机「设置 → 关于手机」连续点按「版本号」7 次，开启开发者选项。各品牌的位置和名称可能不同。回到设置搜索「开发者选项」，打开「USB 调试」，用数据线连接电脑。手机弹出「允许 USB 调试」时点「允许」。[Android 官方操作说明](https://developer.android.com/studio/debug/dev-options)
+3. 在电脑的文件资源管理器打开同时包含 `game` 和 `platform-tools` 的目录。在地址栏输入 `powershell` 并回车，然后运行下列命令。复制完成后重新打开游戏。
+
+~~~powershell
+.\platform-tools\adb.exe push .\game /sdcard/Android/data/com.nomeme.virtues/files/
 ~~~
 
-如果电脑在 USB 文件传输模式下能打开手机上的 `Android/data/com.nomeme.virtues/files/`，也可以直接把 `game` 文件夹复制到那里。ADB 找不到设备时，用 `adb devices` 查看连接，状态应为 `device`。
+如果 ADB 提示找不到设备，在同一个窗口运行 `.\platform-tools\adb.exe devices`。设备状态应为 `device`。如果显示 `unauthorized`，请解锁手机并确认调试授权。
 
 ## 验证状态
 
