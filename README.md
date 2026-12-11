@@ -25,7 +25,7 @@
 
 ## Android 移植方法
 
-**已静态核对 v17a 原包，安卓真机安装待验证。** 此方法使用 Ren’Py 的应用外部游戏目录，保留原版 APK 签名。适用原包的应用包名是 `com.nomeme.virtues`。可参考 [Ren’Py 7.2.2 的外部游戏目录说明](https://renpy.org/doc/html/changelog.html)。
+**已在 Android 16 真机上使用原版 v17a APK，按下文 ADB 步骤安装补丁并验证中文主菜单。** 此方法使用 Ren’Py 的应用外部游戏目录，保留原版 APK 签名。适用原包的应用包名是 `com.nomeme.virtues`。可参考 [Ren’Py 7.2.2 的外部游戏目录说明](https://renpy.org/doc/html/changelog.html)。
 
 1. 安装 v17a 原版 APK，打开一次后退出。
 2. 在手机上开启 USB 调试并连接电脑，使用 [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)。确认 `adb devices` 显示设备状态为 `device`。
@@ -44,7 +44,7 @@ adb shell ls /sdcard/Android/data/com.nomeme.virtues/files/game/tl/schinese/virt
 ## 验证状态
 
 - **Windows 实机抽验通过**。已测试安装补丁后默认进入中文，以及开场姓名输入、跳过序章、地图、角色资料、教程、更新日志、民宿和大学界面。
-- **Android 静态核对通过，真机验证待完成**。安卓 APK 的 34,075 个对白 ID、对应原文和选项键与电脑版一致，补丁适配的 52 处界面表达式均能在安卓脚本中匹配。手机上的文件访问权限、安装步骤和实际显示仍需真机确认。
+- **Android 16 真机安装与中文主菜单验证通过**。按上面的 ADB 命令安装，567 个补丁文件逐一校验通过。重启游戏后，「新游戏」「读取存档」「设置」均正常显示中文。安卓原包的 34,075 个对白 ID、对应原文和选项键与电脑版一致，52 处界面适配已通过静态核对。
 
 ## 下载校验与脚本检查
 
