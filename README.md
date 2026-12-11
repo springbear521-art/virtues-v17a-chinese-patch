@@ -25,7 +25,7 @@
 
 ## Android 安装
 
-先在手机上安装 **Virtues v17a 原版 APK**，打开游戏一次后退出。原版可从作者的 v17 下载帖查找，帖子需要 Patreon 会员查看。下载时请确认是 **v17a 安卓版**。[NoMeme3D 的 v17 下载帖](https://www.patreon.com/NoMeme/posts/virtues-v17-78852842)
+打开 NoMeme 的官方 itch.io 页面，在 **Download** 区域找到 `virtues-v17a-android.apk`，点击该项旁边的 **Download**。下载后在手机上安装 APK，打开游戏一次，再退出。[到 itch.io 下载原版 v17a APK](https://nomeme.itch.io/virtues)
 
 在电脑上下载并解压汉化补丁 ZIP。解压后应能看到一个 `game` 文件夹。[下载汉化补丁 ZIP](./Virtues-v17a-zh-CN-patch.zip?raw=true)
 
