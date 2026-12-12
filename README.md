@@ -58,17 +58,18 @@ Platform-Tools 是给**电脑**下载的工具包。其中的 `adb.exe` 负责�
 - **Android 16 真机抽验通过**。已通过 ADB 将补丁复制到应用外部目录，确认原版 APK 能加载补丁，且中文主菜单与跳过序章后地图的「快进」「回退」「菜单」显示正常。安卓原包的 34,075 个对白 ID、对应原文和选项键与电脑版一致。
 - **Ren’Py 触屏测试通过**。已验证首次启动默认简体中文、语言切换和重启后保留选择，并检查对白工具栏、「关于」和开场更新日志的中文链接显示。
 - **r4 触屏界面抽验通过**。已在 Ren’Py 触屏测试环境检查番外篇链接、脱困提示、新旧存档的日期，以及卧室按钮。
+- **r5 触屏界面抽验通过**。已在 Ren’Py 触屏环境验证三档字号、重启后保留字号，以及保存、读取和存档说明的中文显示。
 
 ## 下载校验与脚本检查
 
-本节针对仓库发布的 `Virtues-v17a-zh-CN-patch.zip`。在下载文件所在目录打开 PowerShell，计算文件的 SHA-256 并与下方公布的值比对。也可以从 [固定版本下载同一份 ZIP](https://github.com/springbear521-art/virtues-v17a-chinese-patch/blob/v17a-zh-cn-r4/Virtues-v17a-zh-CN-patch.zip?raw=true)。
+本节针对仓库发布的 `Virtues-v17a-zh-CN-patch.zip`。在下载文件所在目录打开 PowerShell，计算文件的 SHA-256 并与下方公布的值比对。也可以从 [固定版本下载同一份 ZIP](https://github.com/springbear521-art/virtues-v17a-chinese-patch/blob/v17a-zh-cn-r5/Virtues-v17a-zh-CN-patch.zip?raw=true)。
 
 ~~~powershell
 (Get-FileHash -LiteralPath .\Virtues-v17a-zh-CN-patch.zip -Algorithm SHA256).Hash
 ~~~
 
 ~~~text
-788ddedc14b8cedc56625652b9c04e10b2c2157d9313d06a731b7cbc1b253f24
+2d5de5991903abc36bde542e69d9572e7551ea14ea335b852adf535edef35602
 ~~~
 
 校验值一致表示文件与这里记录的发布件一致。要检查运行行为，可以先解压并用文本编辑器查看 `game/tl/schinese/`。本包包含 565 个可读的 `.rpy` 源文件、1 个字体文件和 1 份字体授权文本。
@@ -88,6 +89,12 @@ Ren’Py 会在启动时执行以下三份脚本中的 Python 初始化代码。
 原游戏由 NoMeme3D 制作。本补丁使用 Huawei Device Co., Ltd. 的 **HarmonyOS Sans SC** 字体，原始字体及其授权文件随补丁附上。
 
 ## 更新记录
+
+### v17a-zh-cn-r5
+
+- 「设置」新增 100%、110%、120% 三档字体大小，可调节对白和界面文字，并在重启后保留选择。
+- 保存和读取界面补齐自动存档、快速存档和版本标记。安卓保存说明改用「长按」提示。
+- 补齐旧存档标题里的简写星期和时段。旧存档缩略图仍显示保存时的截图。
 
 ### v17a-zh-cn-r4
 
